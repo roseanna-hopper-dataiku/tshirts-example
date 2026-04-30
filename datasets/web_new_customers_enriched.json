@@ -212,7 +212,27 @@
   },
   "metricsChecks": {
     "monitor": false,
-    "checks": [],
+    "checks": [
+      {
+        "type": "ColumnMinInRangeRule",
+        "columns": [
+          "pages_visited"
+        ],
+        "minimum": 1.0,
+        "minimumEnabled": false,
+        "maximum": 0.0,
+        "maximumEnabled": false,
+        "softMinimum": 1.0,
+        "softMinimumEnabled": true,
+        "softMaximum": 0.0,
+        "softMaximumEnabled": false,
+        "id": "dx92tLhS",
+        "displayName": "Min of pages_visited is above 1",
+        "computeOnBuildMode": "PARTITION",
+        "autoRun": true,
+        "enabled": true
+      }
+    ],
     "displayedState": {
       "checks": []
     }
