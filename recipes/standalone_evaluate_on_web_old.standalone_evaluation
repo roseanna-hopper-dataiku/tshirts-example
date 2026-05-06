@@ -6,9 +6,9 @@
   "metricParams": {
     "costMatrixWeights": {
       "fpGain": -0.3,
-      "tpGain": 1.0,
-      "fnGain": 0.0,
-      "tnGain": 0.0
+      "tpGain": 1,
+      "fnGain": 0,
+      "tnGain": 0
     },
     "liftPoint": 0.4,
     "classAveragingMethod": "MACRO",
