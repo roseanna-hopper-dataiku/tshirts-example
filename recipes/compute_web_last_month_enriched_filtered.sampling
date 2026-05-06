@@ -6,8 +6,9 @@
     "conditions": [
       {
         "input": "pages_visited",
+        "col": "customer_id",
         "$showList": false,
-        "num": 50,
+        "num": 5,
         "operator": "\u003e  [number]"
       }
     ]
