@@ -9,6 +9,10 @@
     {
       "objectId": "web_last_month_enriched_filtered",
       "objectType": "DATASET"
+    },
+    {
+      "objectId": "web_last_month_enriched_dates",
+      "objectType": "DATASET"
     }
   ],
   "shared": [],
