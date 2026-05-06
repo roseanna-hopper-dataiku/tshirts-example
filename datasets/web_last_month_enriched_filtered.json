@@ -98,7 +98,9 @@
       {"name":"ip_country","type":"string","maxLength":1000},
       {"name":"pages_visited","type":"double","maxLength":1000},
       {"name":"campain","type":"boolean","maxLength":1000},
-      {"name":"revenue","type":"double","maxLength":1000}
+      {"name":"revenue","type":"double","maxLength":1000},
+      {"name":"start_date","type":"dateonly"},
+      {"name":"sign_date","type":"dateonly"}
     ],
     "userModified": true
   },
