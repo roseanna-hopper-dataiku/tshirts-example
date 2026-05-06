@@ -76,7 +76,7 @@
     "main": {
       "items": [
         {
-          "ref": "web_last_month_enriched",
+          "ref": "web_last_month_enriched_dates",
           "deps": []
         }
       ]

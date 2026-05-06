@@ -13,6 +13,10 @@
     {
       "objectId": "web_last_month_enriched_dates",
       "objectType": "DATASET"
+    },
+    {
+      "objectId": "compute_web_last_month_enriched_dates",
+      "objectType": "RECIPE"
     }
   ],
   "shared": [],
