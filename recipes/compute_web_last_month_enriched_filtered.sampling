@@ -1,19 +1,27 @@
 {
   "uiData": {
-    "mode": "\u0026\u0026",
+    "mode": "CUSTOM",
     "$latestOperator": "\u0026\u0026",
-    "$filterOptions": "rules",
+    "$filterOptions": "CUSTOM",
     "conditions": [
       {
-        "input": "pages_visited",
-        "col": "customer_id",
+        "date": "2026-05-06",
+        "input": "start_date",
         "$showList": false,
         "num": 5,
-        "operator": "\u003e  [number]"
+        "time": "00:00",
+        "operator": "\u003c  [date]"
       }
     ]
   },
-  "$status": {},
+  "expression": "start_date \u003c sign_date",
+  "$status": {
+    "validated": true,
+    "fullyTranslated": true,
+    "ok": true,
+    "message": "Column \"start\" doesn\u0027t exist. ",
+    "sql": "\"start_date\" \u003c \"sign_date\""
+  },
   "distinct": false,
   "enabled": true
 }
