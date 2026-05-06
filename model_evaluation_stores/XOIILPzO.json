@@ -54,7 +54,40 @@
   },
   "metricsChecks": {
     "runOnBuild": false,
-    "checks": [],
+    "checks": [
+      {
+        "type": "numericRange",
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "softMinimum": 0.0,
+        "softMaximum": 0.0,
+        "minimumEnabled": false,
+        "maximumEnabled": false,
+        "softMinimumEnabled": false,
+        "softMaximumEnabled": false,
+        "metricId": "reporting:BUILD_DURATION",
+        "autoComputeMetric": false,
+        "meta": {
+          "name": "Value in range"
+        },
+        "displayName": "",
+        "computeOnBuildMode": "PARTITION",
+        "autoRun": true,
+        "enabled": true
+      },
+      {
+        "type": "valueSet",
+        "values": [],
+        "autoComputeMetric": false,
+        "meta": {
+          "name": "Value in set"
+        },
+        "displayName": "",
+        "computeOnBuildMode": "PARTITION",
+        "autoRun": true,
+        "enabled": true
+      }
+    ],
     "displayedState": {
       "partition": "NP",
       "checks": []
@@ -73,10 +106,58 @@
     "dimensions": []
   },
   "displayParams": {
+    "displayedMetrics": [
+      "DATA_DRIFT",
+      "DATA_DRIFT_PVALUE",
+      "MIN_KS",
+      "MIN_CHISQUARE",
+      "MAX_PSI",
+      "pages_visited_KS",
+      "revenue_KS",
+      "pages_visited_PSI",
+      "revenue_PSI",
+      "campain_PSI",
+      "ip_country_PSI",
+      "campain_Chi-square",
+      "ip_country_Chi-square"
+    ],
+    "allAvailableMetrics": [
+      "EVS",
+      "MAPE",
+      "MAE",
+      "MSE",
+      "RMSE",
+      "RMSLE",
+      "R2",
+      "PEARSON",
+      "DATA_DRIFT",
+      "DATA_DRIFT_PVALUE",
+      "MIN_KS",
+      "MIN_CHISQUARE",
+      "MAX_PSI",
+      "PREDICTION_DRIFT_PSI",
+      "PREDICTION_DRIFT_KS",
+      "pages_visited_KS",
+      "revenue_KS",
+      "pages_visited_PSI",
+      "revenue_PSI",
+      "campain_PSI",
+      "ip_country_PSI",
+      "campain_Chi-square",
+      "ip_country_Chi-square"
+    ],
+    "predictionType": "REGRESSION",
     "pinnedMetrics": [],
-    "yLabels": [],
+    "xLabel": "evaluation:date",
+    "yLabels": [
+      "evaluationDataset:dataset-name",
+      "referenceDataset:dataset-name"
+    ],
     "alsoDisplayedLabels": [],
-    "sortDescending": false,
+    "barLabels": [],
+    "graphStyle": "BAR",
+    "sortColumn": "labels.evaluation:date",
+    "sortDescending": true,
     "showConfidenceIntervals": true,
     "disabledMERunIds": []
   },
