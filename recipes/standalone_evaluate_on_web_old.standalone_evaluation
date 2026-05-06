@@ -1,0 +1,93 @@
+{
+  "isProbaAware": true,
+  "limitSampling": true,
+  "trainDataParams": {},
+  "imageDriftParams": {},
+  "metricParams": {
+    "costMatrixWeights": {
+      "fpGain": -0.3,
+      "tpGain": 1.0,
+      "fnGain": 0.0,
+      "tnGain": 0.0
+    },
+    "liftPoint": 0.4,
+    "classAveragingMethod": "MACRO",
+    "netUpliftPoint": 0.5,
+    "causalWeighting": "NO_WEIGHTING",
+    "thresholdOptimizationMetric": "F1",
+    "customMetrics": []
+  },
+  "classes": [],
+  "trainDataType": "EXTERNAL",
+  "hasModel": false,
+  "dataDriftColumnHandling": {},
+  "features": [],
+  "predictionType": "REGRESSION",
+  "treatDataDriftColumnHandling": false,
+  "textDriftParams": {},
+  "hasImageDrift": false,
+  "dontComputePerformance": false,
+  "activeClassifierThreshold": 0.5,
+  "probas": [],
+  "referenceDatasetSelection": {
+    "useMemTable": false,
+    "filter": {
+      "distinct": false,
+      "enabled": false
+    },
+    "latestPartitionsN": 1,
+    "maxRecords": 10000,
+    "seed": 1337,
+    "ordering": {
+      "rules": [],
+      "enabled": false
+    },
+    "withinFirstN": -1,
+    "partitionSelectionMethod": "ALL",
+    "targetRatio": 0.02,
+    "maxReadUncompressedBytes": -1,
+    "samplingMethod": "FULL",
+    "ascending": true
+  },
+  "sparkParams": {
+    "pipelineAllowMerge": true,
+    "sparkPreparedDFStorageLevel": "MEMORY_AND_DISK",
+    "pipelineAllowStart": true,
+    "sparkExecutionEngine": "SPARK_SUBMIT",
+    "sparkConf": {
+      "inheritConf": "default",
+      "conf": []
+    },
+    "sparkRepartitionNonHDFS": 1,
+    "sparkUseGlobalMetastore": false
+  },
+  "treatDriftFailureAsError": true,
+  "customEvaluationMetrics": [],
+  "modelType": "EXTERNAL",
+  "autoOptimizeThreshold": true,
+  "driftConfidenceLevel": 0.95,
+  "labels": [],
+  "hasTextDrift": false,
+  "modelParams": {},
+  "selection": {
+    "useMemTable": false,
+    "filter": {
+      "distinct": false,
+      "enabled": false
+    },
+    "latestPartitionsN": 1,
+    "maxRecords": 10000,
+    "seed": 1337,
+    "ordering": {
+      "rules": [],
+      "enabled": false
+    },
+    "withinFirstN": -1,
+    "partitionSelectionMethod": "ALL",
+    "targetRatio": 0.02,
+    "maxReadUncompressedBytes": -1,
+    "samplingMethod": "FULL",
+    "ascending": true
+  },
+  "treatPerfMetricsFailureAsError": true
+}
