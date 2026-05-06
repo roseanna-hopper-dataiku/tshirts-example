@@ -102,7 +102,7 @@
       {"name":"start_date","type":"dateonly"},
       {"name":"sign_date","type":"dateonly"}
     ],
-    "userModified": false
+    "userModified": true
   },
   "typeSystemVersion": "V2",
   "dkuProperties": [],
@@ -182,7 +182,25 @@
   },
   "metricsChecks": {
     "monitor": false,
-    "checks": [],
+    "checks": [
+      {
+        "type": "python",
+        "code": "def process(last_values, dataset, partition_id):\n    \"\"\"\n    Flags rows where trial_sign_date \u003e trial_start_date\n    \"\"\"\n    import pandas as pd\n    \n    SIGN_DATE \u003d \"trial_sign_date\"\n    START_DATE \u003d \"trial_start_date\"\n\n    df \u003d dataset.get_dataframe(columns\u003d[SIGN_DATE, START_DATE])\n\n    # Drop rows where either date is null -- not sure if you want to do this\n    df \u003d df.dropna(subset\u003d[SIGN_DATE, START_DATE])\n\n    total_rows \u003d len(df)\n    if total_rows \u003d\u003d 0:\n        return \"OK\", \"No rows to check\"\n\n    df[SIGN_DATE] \u003d pd.to_datetime(df[SIGN_DATE])\n    df[START_DATE] \u003d pd.to_datetime(df[START_DATE])\n\n    invalid_count \u003d int((df[SIGN_DATE] \u003e df[START_DATE]).sum())\n\n    if invalid_count \u003d\u003d 0:\n        return \"OK\", f\"All {total_rows} rows have sign_date \u003c\u003d start_date\"\n    else:\n        ratio \u003d invalid_count / total_rows\n        return \"Warning\", f\"{invalid_count} rows ({ratio:.1%}) have sign_date \u003e start_date\"",
+        "envSelection": {
+          "envMode": "USE_BUILTIN_MODE",
+          "envName": ""
+        },
+        "meta": {
+          "name": "",
+          "label": ""
+        },
+        "id": "F7X6o2fL",
+        "displayName": "Python code",
+        "computeOnBuildMode": "PARTITION",
+        "autoRun": true,
+        "enabled": true
+      }
+    ],
     "displayedState": {
       "checks": []
     }
