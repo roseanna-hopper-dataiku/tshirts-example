@@ -191,10 +191,10 @@
         "softMinimumEnabled": false,
         "softMaximum": 0.0,
         "softMaximumEnabled": true,
-        "id": "dMpYniHR",
+        "id": "d2efhzcM",
         "displayName": "Record count is below 0",
         "computeOnBuildMode": "PARTITION",
-        "autoRun": false,
+        "autoRun": true,
         "enabled": true
       }
     ],
