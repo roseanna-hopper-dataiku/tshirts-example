@@ -3,14 +3,14 @@
   "centileSplits": [
     {
       "outputIndex": 0,
-      "share": 50.0
+      "share": 50
     }
   ],
-  "defaultOutputIndex": 1,
   "preFilter": {
     "distinct": false,
     "enabled": false
   },
+  "defaultOutputIndex": 1,
   "seed": 1337,
   "randomColumns": [],
   "centileOrders": [],
@@ -18,22 +18,24 @@
   "randomSplits": [
     {
       "outputIndex": 0,
-      "share": 50.0
+      "share": 50
     }
   ],
   "randomColumnsSplits": [
     {
       "outputIndex": 0,
-      "share": 50.0
+      "share": 50
     }
   ],
   "computedColumns": [],
   "writeComputedColumnsInOutput": false,
+  "mode": "RANDOM",
   "centileTDigest": false,
   "valueSplits": [
     {
       "outputIndex": 0,
-      "caseSensitive": false
+      "caseSensitive": false,
+      "value": ""
     }
   ],
   "rangeSplits": [
@@ -96,6 +98,42 @@
         "uiData": {
           "mode": "\u0026\u0026",
           "conditions": []
+        },
+        "$status": {
+          "schema": {
+            "columns": [
+              {
+                "name": "customer_id",
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "name": "ip",
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "name": "ip_country",
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "name": "pages_visited",
+                "type": "double",
+                "maxLength": 1000
+              },
+              {
+                "name": "campain",
+                "type": "boolean",
+                "maxLength": 1000
+              },
+              {
+                "name": "revenue",
+                "type": "double",
+                "maxLength": 1000
+              }
+            ]
+          }
         },
         "distinct": false,
         "enabled": true
