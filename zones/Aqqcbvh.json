@@ -1,7 +1,16 @@
 {
   "name": "Data Quality Check",
   "color": "#465A64",
-  "items": [],
+  "items": [
+    {
+      "objectId": "compute_web_last_month_enriched_filtered",
+      "objectType": "RECIPE"
+    },
+    {
+      "objectId": "web_last_month_enriched_filtered",
+      "objectType": "DATASET"
+    }
+  ],
   "shared": [],
   "position": {},
   "tags": [],
