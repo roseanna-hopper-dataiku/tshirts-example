@@ -92,7 +92,14 @@
     }
   },
   "schema": {
-    "columns": [],
+    "columns": [
+      {"name":"customer_id","type":"string","maxLength":1000},
+      {"name":"ip","type":"string","maxLength":1000},
+      {"name":"ip_country","type":"string","maxLength":1000},
+      {"name":"pages_visited","type":"double","maxLength":1000},
+      {"name":"campain","type":"boolean","maxLength":1000},
+      {"name":"revenue","type":"double","maxLength":1000}
+    ],
     "userModified": true
   },
   "typeSystemVersion": "V2",
