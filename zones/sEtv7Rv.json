@@ -1,7 +1,28 @@
 {
   "name": "Data Drift",
   "color": "#31439C",
-  "items": [],
+  "items": [
+    {
+      "objectId": "split_web_last_month_enriched",
+      "objectType": "RECIPE"
+    },
+    {
+      "objectId": "web_old",
+      "objectType": "DATASET"
+    },
+    {
+      "objectId": "web_new",
+      "objectType": "DATASET"
+    },
+    {
+      "objectId": "standalone_evaluate_on_web_old",
+      "objectType": "RECIPE"
+    },
+    {
+      "objectId": "XOIILPzO",
+      "objectType": "MODEL_EVALUATION_STORE"
+    }
+  ],
   "shared": [],
   "position": {},
   "tags": [],
