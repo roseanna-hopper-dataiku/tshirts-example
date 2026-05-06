@@ -87,7 +87,7 @@
       {"name":"campain","type":"boolean","maxLength":1000},
       {"name":"revenue","type":"double","maxLength":1000}
     ],
-    "userModified": false
+    "userModified": true
   },
   "typeSystemVersion": "V1",
   "dkuProperties": [],
@@ -211,7 +211,25 @@
   },
   "metricsChecks": {
     "monitor": false,
-    "checks": [],
+    "checks": [
+      {
+        "type": "python",
+        "code": "def process(last_values, dataset, partition_id):\n    \"\"\"\n    Flags rows where col_2 \u003e col_1\n    \"\"\"\n    import pandas as pd\n\n    DATE_COL_1 \u003d \"date_1\"\n    DATE_COL_2 \u003d \"date_2\"\n\n    df \u003d dataset.get_dataframe(columns\u003d[DATE_COL_1, DATE_COL_2])\n\n    # Drop rows where either date is null\n    df \u003d df.dropna(subset\u003d[DATE_COL_1, DATE_COL_2])\n\n    total_rows \u003d len(df)\n    if total_rows \u003d\u003d 0:\n        return \"OK\", \"No rows to check\"\n\n    df[DATE_COL_1] \u003d pd.to_datetime(df[DATE_COL_1])\n    df[DATE_COL_2] \u003d pd.to_datetime(df[DATE_COL_2])\n\n    invalid_count \u003d int((df[DATE_COL_2] \u003e df[DATE_COL_1]).sum())\n\n    if invalid_count \u003d\u003d 0:\n        return \"OK\", f\"All {total_rows} rows have date_2 \u003c\u003d date_1\"\n    else:\n        ratio \u003d invalid_count / total_rows\n        return \"Warning\", f\"{invalid_count} rows ({ratio:.1%}) have date_2 \u003e date_1\"\n",
+        "envSelection": {
+          "envMode": "USE_BUILTIN_MODE",
+          "envName": ""
+        },
+        "meta": {
+          "name": "",
+          "label": ""
+        },
+        "id": "pGrkhxif",
+        "displayName": "Python code",
+        "computeOnBuildMode": "PARTITION",
+        "autoRun": false,
+        "enabled": true
+      }
+    ],
     "displayedState": {
       "partition": "NP",
       "checks": []
