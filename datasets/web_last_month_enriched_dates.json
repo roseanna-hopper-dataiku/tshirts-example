@@ -92,8 +92,17 @@
     }
   },
   "schema": {
-    "columns": [],
-    "userModified": true
+    "columns": [
+      {"name":"customer_id","type":"string"},
+      {"name":"ip","type":"string"},
+      {"name":"ip_country","type":"string"},
+      {"name":"pages_visited","type":"double"},
+      {"name":"campain","type":"boolean"},
+      {"name":"revenue","type":"double"},
+      {"name":"start_date","type":"dateonly"},
+      {"name":"sign_date","type":"dateonly"}
+    ],
+    "userModified": false
   },
   "typeSystemVersion": "V2",
   "dkuProperties": [],
