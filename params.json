@@ -211,10 +211,12 @@
       }
     },
     "container": {
-      "containerMode": "NONE"
+      "containerMode": "EXPLICIT_CONTAINER",
+      "containerConf": "CPU-S-0.5-cpu-2Gb-Ram"
     },
     "containerForVisualRecipesWorkloads": {
-      "containerMode": "INHERIT"
+      "containerMode": "EXPLICIT_CONTAINER",
+      "containerConf": "CPU-S-0.5-cpu-2Gb-Ram"
     },
     "datasetsCreationSettings": {
       "useGlobal": true,
