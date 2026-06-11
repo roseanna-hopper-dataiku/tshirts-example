@@ -12,12 +12,14 @@
     },
     "nbProcesses": 0,
     "backendAPIAccessEnabled": false,
+    "backendFramework": "FLASK",
     "libraries": [
       "jquery",
       "dataiku",
       "leaflet",
       "bootstrap"
     ],
+    "runAs": "roseanna.hopper@dataiku.com",
     "infra": {
       "containerSelection": {
         "containerMode": "INHERIT"

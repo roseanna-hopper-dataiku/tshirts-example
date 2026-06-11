@@ -285,6 +285,7 @@
       "explicitSettings": {
         "flushEveryBytes": 10000000,
         "flushEveryS": 900,
+        "writeAsUser": "roseanna.hopper@dataiku.com",
         "contentMode": "NO_LOGS_NO_TRACE"
       }
     },

@@ -2,13 +2,7 @@
   "type": "step_based",
   "name": "test",
   "active": false,
-  "creationTag": {
-    "versionNumber": 0,
-    "lastModifiedBy": {
-      "login": "roseanna.hopper@dataiku.com"
-    },
-    "lastModifiedOn": 1777565201121
-  },
+  "runAsUser": "roseanna.hopper@dataiku.com",
   "checklists": {
     "checklists": []
   },
