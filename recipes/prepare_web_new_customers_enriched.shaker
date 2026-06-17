@@ -1,58 +1,162 @@
 {
-  "steps": [
-    {
-      "type": "GeoIPResolver",
-      "params": {
-        "inCol": "ip",
-        "outColPrefix": "ip_",
-        "extract_country": true,
-        "extract_countrycode": false,
-        "extract_region": false,
-        "extract_city": false,
-        "extract_postalcode": false,
-        "extract_latlng": false,
-        "extract_timezone": false,
-        "extract_continentcode": false,
-        "extract_geopoint": true,
-        "extract_countrycode3": false
-      },
-      "metaType": "PROCESSOR",
-      "preview": false,
-      "disabled": false,
-      "alwaysShowComment": false
-    }
-  ],
-  "tags": [],
-  "origin": "PREPARE_RECIPE",
   "columnsSelection": {
-    "mode": "ALL"
+    "mode": "ALL",
+    "list": [
+      {
+        "d": true,
+        "name": "customer_id"
+      },
+      {
+        "d": true,
+        "name": "ip"
+      },
+      {
+        "d": true,
+        "name": "ip_geopoint"
+      },
+      {
+        "d": true,
+        "name": "ip_country"
+      },
+      {
+        "d": true,
+        "name": "ip_continent_edited"
+      },
+      {
+        "d": true,
+        "name": "pages_visited"
+      },
+      {
+        "d": true,
+        "name": "campain"
+      }
+    ]
   },
-  "coloring": {
-    "scheme": "MEANING_AND_STATUS",
-    "individualColumns": [],
-    "valueColoringMode": "HASH"
-  },
-  "analysisColumnData": {},
   "explorationSampling": {
+    "_refreshTrigger": 0,
     "selection": {
-      "samplingMethod": "HEAD_SEQUENTIAL",
-      "partitionSelectionMethod": "ALL",
+      "latestPartitionsN": 1,
       "maxRecords": 30000,
-      "targetRatio": 0.02
+      "maxRecordsForDisplay": -1,
+      "ordering": {
+        "rules": [],
+        "enabled": false
+      },
+      "withinFirstN": -1,
+      "maxStoredBytes": -1,
+      "ascending": true,
+      "timeout": -1,
+      "filter": {
+        "distinct": false,
+        "enabled": false
+      },
+      "partitionSelectionMethod": "ALL",
+      "targetRatio": 0.02,
+      "maxReadUncompressedBytes": -1,
+      "samplingMethod": "HEAD_SEQUENTIAL"
     },
-    "autoRefreshSample": false,
-    "_refreshTrigger": 0
+    "autoRefreshSample": false
   },
-  "vizSampling": {
-    "autoRefreshSample": false,
-    "_refreshTrigger": 0
-  },
+  "explorationFilters": [],
+  "columnOrder": [],
+  "columnUseScientificNotationByName": {},
+  "origin": "PREPARE_RECIPE",
   "exploreUIParams": {
     "autoRefresh": true
   },
-  "globalSearchQuery": "",
-  "explorationFilters": [],
+  "steps": [
+    {
+      "preview": false,
+      "metaType": "PROCESSOR",
+      "disabled": false,
+      "type": "GeoIPResolver",
+      "params": {
+        "inCol": "ip",
+        "extract_country": true,
+        "extract_countrycode3": false,
+        "extract_city": false,
+        "extract_latlng": false,
+        "extract_countrycode": false,
+        "extract_postalcode": false,
+        "extract_timezone": false,
+        "outColPrefix": "ip_",
+        "extract_continentcode": false,
+        "extract_region": false,
+        "extract_geopoint": true
+      },
+      "alwaysShowComment": false
+    },
+    {
+      "preview": false,
+      "metaType": "PROCESSOR",
+      "disabled": false,
+      "type": "SwitchCase",
+      "params": {
+        "mapping": [
+          {
+            "from": "United States",
+            "to": "NA"
+          },
+          {
+            "from": "Canada",
+            "to": "NA"
+          },
+          {
+            "from": "Mexico",
+            "to": "NA"
+          }
+        ],
+        "outputColumn": "ip_continent_edited",
+        "normalization": "EXACT",
+        "defaultValue": "Non-NA",
+        "inputColumn": "ip_country"
+      },
+      "alwaysShowComment": false
+    }
+  ],
+  "maxProcessedMemTableBytes": -1,
   "previewMode": "ALL_ROWS",
-  "charts": [],
-  "chartsEngine": "LINO"
+  "vizSampling": {
+    "_refreshTrigger": 0,
+    "selection": {
+      "useMemTable": false,
+      "filter": {
+        "distinct": false,
+        "enabled": false
+      },
+      "latestPartitionsN": 1,
+      "maxRecords": -1,
+      "ordering": {
+        "rules": [],
+        "enabled": false
+      },
+      "withinFirstN": -1,
+      "partitionSelectionMethod": "ALL",
+      "targetRatio": 0.02,
+      "maxReadUncompressedBytes": -1,
+      "samplingMethod": "FULL",
+      "ascending": true
+    },
+    "autoRefreshSample": false
+  },
+  "analysisColumnData": {},
+  "flagNumericValues": true,
+  "columnWidthsByName": {
+    "pages_visited": 134,
+    "ip_continent_edited": 158,
+    "campain": 100,
+    "ip": 120,
+    "ip_country": 155,
+    "customer_id": 127,
+    "ip_geopoint": 183
+  },
+  "sorting": [],
+  "globalSearchQuery": "",
+  "coloring": {
+    "scheme": "MEANING_AND_STATUS",
+    "individualColumns": [],
+    "coloringGroups": [],
+    "valueColoringMode": "HASH",
+    "individualColumnsRules": []
+  }
 }
