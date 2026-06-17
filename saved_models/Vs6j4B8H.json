@@ -5,7 +5,7 @@
   "rebuildBehavior": "EXPLICIT",
   "cleanTemporaryVersionsPostJob": false,
   "name": "model_web_history_prepared",
-  "activeVersion": "1486127948141",
+  "activeVersion": "1781720029455",
   "inlineVersions": [],
   "conditionalOutputs": [],
   "partitioning": {
@@ -19,7 +19,7 @@
     "crossProjectBuildBehavior": "DEFAULT",
     "ignoreErrorStatusOnBuild": false
   },
-  "lastExportedFrom": "A-DKU_TSHIRTS-gPd2KlKo-60zKZeke-s7-pp1-m1",
+  "lastExportedFrom": "A-DATAIKU_TSHIRTS_FOR_ROSEANNA_HOPPER_CONFLICTS-gPd2KlKo-60zKZeke-s8-pp4-m1",
   "metrics": {
     "probes": [],
     "engineConfig": {
@@ -154,8 +154,8 @@
             8
           ],
           "range": {
-            "min": 5,
-            "max": 10,
+            "min": 10,
+            "max": 20,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -167,15 +167,16 @@
             "min": 1
           },
           "values": [
-            3
+            1
           ],
           "range": {
-            "min": 3,
+            "min": 1,
             "max": 20,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
         },
+        "selection_mode": "prop",
         "max_features": {
           "gridMode": "EXPLICIT",
           "randomMode": "RANGE",
@@ -183,7 +184,7 @@
             "min": 1
           },
           "values": [
-            0
+            5
           ],
           "range": {
             "min": 1,
@@ -200,7 +201,7 @@
             "max": 1.0
           },
           "values": [
-            0.3
+            1.0
           ],
           "range": {
             "min": 0.1,
@@ -240,8 +241,8 @@
             8
           ],
           "range": {
-            "min": 5,
-            "max": 10,
+            "min": 6,
+            "max": 20,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -253,15 +254,16 @@
             "min": 1
           },
           "values": [
-            3
+            1
           ],
           "range": {
-            "min": 3,
+            "min": 1,
             "max": 20,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
         },
+        "selection_mode": "sqrt",
         "max_features": {
           "gridMode": "EXPLICIT",
           "randomMode": "RANGE",
@@ -269,7 +271,7 @@
             "min": 1
           },
           "values": [
-            0
+            5
           ],
           "range": {
             "min": 1,
@@ -306,11 +308,11 @@
             "min": 1
           },
           "values": [
-            30
+            100
           ],
           "range": {
-            "min": 10,
-            "max": 50,
+            "min": 50,
+            "max": 150,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -326,8 +328,8 @@
             8
           ],
           "range": {
-            "min": 5,
-            "max": 10,
+            "min": 6,
+            "max": 20,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -339,15 +341,16 @@
             "min": 1
           },
           "values": [
-            3
+            1
           ],
           "range": {
-            "min": 3,
+            "min": 1,
             "max": 20,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
         },
+        "selection_mode": "sqrt",
         "max_features": {
           "gridMode": "EXPLICIT",
           "randomMode": "RANGE",
@@ -355,7 +358,7 @@
             "min": 1
           },
           "values": [
-            0
+            5
           ],
           "range": {
             "min": 1,
@@ -396,7 +399,7 @@
           ],
           "range": {
             "min": 80,
-            "max": 200,
+            "max": 300,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -412,7 +415,7 @@
           ],
           "range": {
             "min": 3,
-            "max": 8,
+            "max": 10,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -424,7 +427,7 @@
             "min": 1
           },
           "values": [
-            3
+            1
           ],
           "range": {
             "min": 1,
@@ -433,6 +436,7 @@
             "scaling": "LINEAR"
           }
         },
+        "selection_mode": "sqrt",
         "max_features": {
           "gridMode": "EXPLICIT",
           "randomMode": "RANGE",
@@ -485,11 +489,11 @@
         },
         "loss": {
           "values": {
-            "exponential": {
-              "enabled": false
-            },
             "deviance": {
               "enabled": true
+            },
+            "exponential": {
+              "enabled": false
             }
           }
         },
@@ -508,7 +512,7 @@
           ],
           "range": {
             "min": 80,
-            "max": 200,
+            "max": 300,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -524,7 +528,7 @@
           ],
           "range": {
             "min": 3,
-            "max": 8,
+            "max": 10,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -536,7 +540,7 @@
             "min": 1
           },
           "values": [
-            3
+            1
           ],
           "range": {
             "min": 1,
@@ -545,6 +549,7 @@
             "scaling": "LINEAR"
           }
         },
+        "selection_mode": "prop",
         "max_features": {
           "gridMode": "EXPLICIT",
           "randomMode": "RANGE",
@@ -569,7 +574,7 @@
             "max": 1.0
           },
           "values": [
-            0.3
+            1.0
           ],
           "range": {
             "min": 0.1,
@@ -597,10 +602,10 @@
         },
         "loss": {
           "values": {
-            "lad": {
+            "huber": {
               "enabled": false
             },
-            "huber": {
+            "lad": {
               "enabled": false
             },
             "ls": {
@@ -623,7 +628,7 @@
           ],
           "range": {
             "min": 3,
-            "max": 8,
+            "max": 10,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -646,21 +651,21 @@
         },
         "criterion": {
           "values": {
-            "gini": {
-              "enabled": true
-            },
             "entropy": {
               "enabled": false
+            },
+            "gini": {
+              "enabled": true
             }
           }
         },
         "splitter": {
           "values": {
-            "random": {
-              "enabled": false
-            },
             "best": {
               "enabled": true
+            },
+            "random": {
+              "enabled": false
             }
           }
         },
@@ -678,7 +683,7 @@
           ],
           "range": {
             "min": 3,
-            "max": 8,
+            "max": 10,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -701,21 +706,21 @@
         },
         "criterion": {
           "values": {
-            "gini": {
-              "enabled": true
-            },
             "entropy": {
               "enabled": false
+            },
+            "gini": {
+              "enabled": true
             }
           }
         },
         "splitter": {
           "values": {
-            "random": {
-              "enabled": false
-            },
             "best": {
               "enabled": true
+            },
+            "random": {
+              "enabled": false
             }
           }
         },
@@ -836,11 +841,11 @@
       "sgd_classifier": {
         "loss": {
           "values": {
-            "modified_huber": {
-              "enabled": false
-            },
             "log": {
               "enabled": true
+            },
+            "modified_huber": {
+              "enabled": false
             }
           }
         },
@@ -849,11 +854,11 @@
             "elasticnet": {
               "enabled": false
             },
-            "l2": {
-              "enabled": false
-            },
             "l1": {
               "enabled": true
+            },
+            "l2": {
+              "enabled": false
             }
           }
         },
@@ -864,9 +869,9 @@
             "min": 1.0E-23
           },
           "values": [
-            0.1,
-            0.01,
-            0.001
+            0.001,
+            1.0E-4,
+            1.0E-5
           ],
           "range": {
             "min": 1.0E-5,
@@ -899,18 +904,20 @@
           }
         },
         "distance_weighting": false,
+        "algorithm": "auto",
         "p": 2,
         "leaf_size": 30,
         "enabled": false
       },
       "logistic_regression": {
+        "multi_class": "ovr",
         "penalty": {
           "values": {
-            "l2": {
-              "enabled": true
-            },
             "l1": {
               "enabled": false
+            },
+            "l2": {
+              "enabled": true
             }
           }
         },
@@ -995,13 +1002,13 @@
         "gamma": {
           "values": {
             "auto": {
-              "enabled": true
-            },
-            "scale": {
               "enabled": false
             },
             "custom": {
               "enabled": false
+            },
+            "scale": {
+              "enabled": true
             }
           }
         },
@@ -1023,14 +1030,14 @@
         },
         "kernel": {
           "values": {
-            "rbf": {
-              "enabled": true
-            },
             "linear": {
               "enabled": false
             },
             "poly": {
               "enabled": false
+            },
+            "rbf": {
+              "enabled": true
             },
             "sigmoid": {
               "enabled": false
@@ -1510,8 +1517,8 @@
             3
           ],
           "range": {
-            "min": 2,
-            "max": 5,
+            "min": 3,
+            "max": 10,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -1556,18 +1563,18 @@
             "min": 0.0
           },
           "values": [
-            0.0
+            1.0
           ],
           "range": {
-            "min": 0.0,
-            "max": 1.0,
+            "min": 0.5,
+            "max": 5.0,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
         },
         "max_delta_step": {
           "gridMode": "EXPLICIT",
-          "randomMode": "RANGE",
+          "randomMode": "EXPLICIT",
           "limit": {
             "min": 0.0
           },
@@ -1636,15 +1643,14 @@
           "gridMode": "EXPLICIT",
           "randomMode": "RANGE",
           "limit": {
-            "min": 0.0,
-            "max": 1.0
+            "min": 0.0
           },
           "values": [
             0.0
           ],
           "range": {
             "min": 0.0,
-            "max": 0.1,
+            "max": 1.0,
             "nbValues": 3,
             "scaling": "LINEAR"
           }
@@ -1653,14 +1659,13 @@
           "gridMode": "EXPLICIT",
           "randomMode": "RANGE",
           "limit": {
-            "min": 1.0E-23,
-            "max": 1.0
+            "min": 1.0E-23
           },
           "values": [
             1.0
           ],
           "range": {
-            "min": 0.5,
+            "min": 0.01,
             "max": 1.0,
             "nbValues": 3,
             "scaling": "LINEAR"
@@ -1668,35 +1673,41 @@
         },
         "booster": {
           "values": {
-            "gbtree": {
-              "enabled": true
-            },
             "dart": {
               "enabled": false
+            },
+            "gbtree": {
+              "enabled": true
             }
           }
         },
         "objective": {
           "values": {
-            "reg_logistic": {
+            "binary_logistic": {
+              "enabled": false
+            },
+            "count_poisson": {
+              "enabled": false
+            },
+            "multi_softprob": {
+              "enabled": false
+            },
+            "reg_gamma": {
               "enabled": false
             },
             "reg_linear": {
               "enabled": true
             },
-            "reg_gamma": {
+            "reg_logistic": {
               "enabled": false
             },
-            "binary_logistic": {
-              "enabled": false
-            },
-            "multi_softprob": {
+            "reg_tweedie": {
               "enabled": false
             }
           }
         },
         "n_estimators": 300,
-        "nthread": -1,
+        "nthread": 4,
         "scale_pos_weight": 1.0,
         "base_score": 0.5,
         "impute_missing": false,
@@ -1993,7 +2004,7 @@
             "min": 1
           },
           "values": [
-            5
+            3
           ],
           "range": {
             "min": 3,
@@ -2022,7 +2033,7 @@
             "min": 1
           },
           "values": [
-            5
+            3
           ],
           "range": {
             "min": 3,
@@ -2084,7 +2095,7 @@
             "min": 1
           },
           "values": [
-            5
+            3
           ],
           "range": {
             "min": 3,
@@ -3553,7 +3564,7 @@
         "mode": "KFOLD",
         "splitRatio": 0.8,
         "shuffleIterations": 1,
-        "nFolds": 3,
+        "nFolds": 5,
         "cvSeed": 1337,
         "stratified": true,
         "grouped": false,
@@ -3564,7 +3575,7 @@
         "nIter": 0,
         "nIterRandom": 10,
         "timeout": 0,
-        "nJobs": -1,
+        "nJobs": 4,
         "distributed": false,
         "nContainers": 4,
         "foldOffset": true,
@@ -3673,6 +3684,10 @@
       "containerMode": "INHERIT"
     },
     "sparkParams": {
+      "sparkConf": {
+        "inheritConf": "default",
+        "conf": []
+      },
       "sparkUseGlobalMetastore": false,
       "sparkPreparedDFStorageLevel": "MEMORY_AND_DISK",
       "sparkRepartitionNonHDFS": 1,
