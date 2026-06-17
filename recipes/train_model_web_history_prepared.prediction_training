@@ -1,523 +1,669 @@
 {
-    "core": {
-        "target_variable": "revenue",
-        "prediction_type": "REGRESSION"
+  "envSelection": {
+    "envMode": "USE_BUILTIN_MODE"
+  },
+  "modeling": {
+    "isShiftWindowsCompatible": true,
+    "pluginAlgoCustomGridSearch": false,
+    "autoOptimizeThreshold": true,
+    "grid_search_params": {
+      "grouped": false,
+      "bayesianOptimizer": "SCIKIT_OPTIMIZE",
+      "seed": 1337,
+      "nIterRandom": 10,
+      "nFolds": 3,
+      "distributed": false,
+      "stratified": true,
+      "equalDurationFolds": false,
+      "shuffleIterations": 1,
+      "foldOffset": true,
+      "splitRatio": 0.8,
+      "timeout": 0,
+      "mode": "KFOLD",
+      "cvSeed": 1337,
+      "nJobs": -1,
+      "nIter": 0,
+      "strategy": "GRID",
+      "randomized": true,
+      "nContainers": 4
     },
-    "script": {
-        "maxProcessedMemTableBytes": -1,
-        "sorting": [],
-        "contextProjectKey": "DKU_TSHIRTS",
-        "columnsSelection": {
-            "mode": "ALL"
-        },
-        "analysisColumnData": {},
-        "exploreUIParams": {
-            "autoRefresh": true
-        },
-        "vizSampling": {
-            "autoRefreshSample": false,
-            "_refreshTrigger": 0
-        },
-        "coloring": {
-            "scheme": "MEANING_AND_STATUS",
-            "valueColoringMode": "HASH",
-            "individualColumns": []
-        },
-        "steps": [
-            {
-                "metaType": "PROCESSOR",
-                "alwaysShowComment": false,
-                "disabled": false,
-                "params": {
-                    "outColPrefix": "ip_",
-                    "extract_latlng": false,
-                    "extract_postalcode": false,
-                    "extract_country": true,
-                    "extract_geopoint": false,
-                    "extract_countrycode3": false,
-                    "extract_city": false,
-                    "extract_countrycode": false,
-                    "inCol": "ip",
-                    "extract_continentcode": false,
-                    "extract_timezone": false,
-                    "extract_region": false
-                },
-                "preview": false,
-                "type": "GeoIPResolver"
-            }
+    "perIdentifierPermutationImportance": false,
+    "skipExpensiveReports": false,
+    "gridLength": 1,
+    "propensityModeling": {
+      "calibrationDataRatio": 0.1,
+      "calibrateProbabilities": false,
+      "enabled": true
+    },
+    "computeLearningCurves": false,
+    "max_ensemble_nodes_serialized": 0,
+    "ridge_grid": {
+      "alpha": {
+        "randomMode": "RANGE",
+        "values": [
+          0.1,
+          1.0,
+          3.0
         ],
-        "globalSearchQuery": "",
-        "previewMode": "ALL_ROWS",
-        "explorationSampling": {
-            "autoRefreshSample": false,
-            "selection": {
-                "targetRatio": 0.02,
-                "maxReadUncompressedBytes": -1,
-                "latestPartitionsN": 1,
-                "filter": {
-                    "distinct": false,
-                    "enabled": false
-                },
-                "withinFirstN": -1,
-                "maxRecords": 30000,
-                "partitionSelectionMethod": "ALL",
-                "maxStoredBytes": -1,
-                "samplingMethod": "HEAD_SEQUENTIAL"
-            },
-            "_refreshTrigger": 2
+        "limit": {
+          "min": 1.0E-23
         },
-        "explorationFilters": []
+        "range": {
+          "scaling": "LOGARITHMIC",
+          "min": 0.1,
+          "max": 3.0,
+          "nbValues": 3
+        },
+        "gridMode": "EXPLICIT"
+      },
+      "alphaMode": "AUTO",
+      "enabled": true
     },
-    "splitParams": {
-        "kfold": false,
-        "splitBeforePrepare": true,
-        "instanceIdRefresher": 3,
-        "ttPolicy": "SPLIT_SINGLE_DATASET",
-        "ssdSplitMode": "RANDOM",
-        "ssdSelection": {
-            "targetRatio": 0.02,
-            "maxReadUncompressedBytes": -1,
-            "latestPartitionsN": 1,
-            "filter": {
-                "distinct": false,
-                "enabled": false
-            },
-            "withinFirstN": -1,
-            "maxRecords": 100000,
-            "partitionSelectionMethod": "ALL",
-            "useMemTable": false,
-            "samplingMethod": "HEAD_SEQUENTIAL"
-        },
-        "ssdTrainingRatio": 0.8,
-        "ssdSeed": 1337,
-        "nFolds": 5,
-        "subSamplingSeed": 1337
+    "skipPermutationImportance": true,
+    "metrics": {
+      "costMatrixWeights": {
+        "fpGain": -0.3,
+        "tpGain": 1.0,
+        "fnGain": 0.0,
+        "tnGain": 0.0
+      },
+      "liftPoint": 0.4,
+      "evaluationMetric": "R2",
+      "classAveragingMethod": "MACRO",
+      "netUpliftPoint": 0.5,
+      "causalWeighting": "NO_WEIGHTING",
+      "customMetrics": []
     },
-    "generatingModelId": "A-DKU_TSHIRTS-gPd2KlKo-60zKZeke-s7-pp1-m1",
-    "backendType": "PY_MEMORY",
-    "sparkParams": {
-        "pipelineAllowStart": null,
-        "sparkPreparedDFStorageLevel": "MEMORY_AND_DISK",
-        "sparkConf": null,
-        "sparkRepartitionNonHDFS": 1,
-        "pipelineAllowMerge": null
+    "forcedClassifierThreshold": 0.0,
+    "algorithm": "RIDGE_REGRESSION"
+  },
+  "generatingModelId": "A-DATAIKU_TSHIRTS_FOR_ROSEANNA_HOPPER_DEV2_ML_UPDATES-gPd2KlKo-60zKZeke-s8-pp2-m1",
+  "preprocessing": {
+    "reduce": {
+      "kept_variance": 0.0,
+      "enabled": false
     },
-    "preprocessing": {
-        "deduplication": {
-            "enabled": false
+    "target_remapping": [],
+    "per_feature": {
+      "pages_visited": {
+        "rescaling": "AVGSTD",
+        "missing_impute_with": "MEAN",
+        "role": "INPUT",
+        "sendToInput": "main",
+        "customHandlingCode": "",
+        "binarize_constant_threshold": 0.0,
+        "type": "NUMERIC",
+        "binarize_threshold_mode": "MEDIAN",
+        "datetime_cyclical_periods": [],
+        "customProcessorWantsMatrix": false,
+        "quantile_bin_nb_bins": 4,
+        "generate_derivative": false,
+        "missing_handling": "IMPUTE",
+        "keep_regular": false,
+        "numerical_handling": "REGULAR",
+        "name": "pages_visited",
+        "monotonic": "NONE",
+        "state": {
+          "autoModifiedByDSS": false,
+          "recordedMeaning": "DoubleMeaning",
+          "userModified": false
         },
-        "reduce": {
-            "enabled": false,
-            "kept_variance": 0.0
+        "impute_constant_value": 0.0
+      },
+      "revenue": {
+        "role": "TARGET",
+        "sendToInput": "main",
+        "customHandlingCode": "",
+        "binarize_constant_threshold": 0.0,
+        "type": "NUMERIC",
+        "binarize_threshold_mode": "MEDIAN",
+        "datetime_cyclical_periods": [],
+        "customProcessorWantsMatrix": false,
+        "quantile_bin_nb_bins": 4,
+        "generate_derivative": false,
+        "keep_regular": false,
+        "name": "revenue",
+        "monotonic": "NONE",
+        "state": {
+          "autoModifiedByDSS": false,
+          "recordedMeaning": "LongMeaning",
+          "userModified": false
         },
-        "numerical_combinations": {
-            "pairwiseLinear": false,
-            "polynomialInteraction": false
+        "impute_constant_value": 0.0
+      },
+      "campain": {
+        "nb_bins_hashing": 1048576,
+        "ordinal_default_mode": "HIGHEST",
+        "min_samples": 10,
+        "impact_method": "M_ESTIMATOR",
+        "missing_impute_with": "MODE",
+        "role": "INPUT",
+        "dummy_clip": "MAX_NB_CATEGORIES",
+        "cumulative_proportion": 0.95,
+        "customHandlingCode": "",
+        "type": "CATEGORY",
+        "impact_kfold": true,
+        "missing_handling": "IMPUTE",
+        "frequency_default_value": 0.0,
+        "impact_kfold_seed": 1337,
+        "state": {
+          "autoModifiedByDSS": false,
+          "recordedMeaning": "Boolean",
+          "userModified": false
         },
-        "target_remapping": [],
-        "per_feature": {
-            "pages_visited": {
-                "generate_derivative": false,
-                "rescaling": "AVGSTD",
-                "name": "pages_visited",
-                "missing_handling": "IMPUTE",
-                "numerical_handling": "REGULAR",
-                "binarize_threshold_mode": "MEDIAN",
-                "state": {
-                    "dssWantsToModify": false,
-                    "userModified": false,
-                    "recordedMeaning": "DoubleMeaning",
-                    "autoModifiedByDSS": false
-                },
-                "role": "INPUT",
-                "binarize_constant_threshold": 0.0,
-                "quantile_bin_nb_bins": 4,
-                "missing_impute_with": "MEAN",
-                "type": "NUMERIC",
-                "impute_constant_value": 0.0
-            },
-            "revenue": {
-                "generate_derivative": false,
-                "name": "revenue",
-                "binarize_threshold_mode": "MEDIAN",
-                "state": {
-                    "dssWantsToModify": false,
-                    "userModified": false,
-                    "recordedMeaning": "LongMeaning",
-                    "autoModifiedByDSS": false
-                },
-                "role": "TARGET",
-                "binarize_constant_threshold": 0.0,
-                "quantile_bin_nb_bins": 4,
-                "type": "NUMERIC",
-                "impute_constant_value": 0.0
-            },
-            "ip": {
-                "missing_impute_with": "MODE",
-                "name": "ip",
-                "hash_whole_categories": false,
-                "autoReason": "REJECT_IDENTIFIER",
-                "category_handling": "DUMMIFY",
-                "cumulative_proportion": 0.95,
-                "state": {
-                    "dssWantsToModify": false,
-                    "userModified": false,
-                    "recordedMeaning": "IPAddress",
-                    "autoModifiedByDSS": false
-                },
-                "missing_handling": "IMPUTE",
-                "max_nb_categories": 100,
-                "dummy_clip": "MAX_NB_CATEGORIES",
-                "role": "REJECT",
-                "max_cat_safety": 200,
-                "min_samples": 10,
-                "type": "CATEGORY",
-                "dummy_drop": "NONE"
-            },
-            "campain": {
-                "missing_impute_with": "MODE",
-                "name": "campain",
-                "hash_whole_categories": false,
-                "category_handling": "DUMMIFY",
-                "cumulative_proportion": 0.95,
-                "state": {
-                    "dssWantsToModify": false,
-                    "userModified": false,
-                    "recordedMeaning": "Boolean",
-                    "autoModifiedByDSS": false
-                },
-                "missing_handling": "IMPUTE",
-                "max_nb_categories": 100,
-                "dummy_clip": "MAX_NB_CATEGORIES",
-                "role": "INPUT",
-                "max_cat_safety": 200,
-                "min_samples": 10,
-                "type": "CATEGORY",
-                "dummy_drop": "NONE"
-            },
-            "ip_country": {
-                "missing_impute_with": "MODE",
-                "name": "ip_country",
-                "hash_whole_categories": false,
-                "category_handling": "DUMMIFY",
-                "cumulative_proportion": 0.95,
-                "state": {
-                    "dssWantsToModify": false,
-                    "userModified": false,
-                    "recordedMeaning": "CountryMeaning",
-                    "autoModifiedByDSS": false
-                },
-                "missing_handling": "IMPUTE",
-                "max_nb_categories": 100,
-                "dummy_clip": "MAX_NB_CATEGORIES",
-                "role": "INPUT",
-                "max_cat_safety": 200,
-                "min_samples": 10,
-                "type": "CATEGORY",
-                "dummy_drop": "NONE"
-            },
-            "customer_id": {
-                "missing_impute_with": "MODE",
-                "name": "customer_id",
-                "hash_whole_categories": false,
-                "category_handling": "DUMMIFY",
-                "cumulative_proportion": 0.95,
-                "state": {
-                    "dssWantsToModify": false,
-                    "userModified": true,
-                    "recordedMeaning": "Text",
-                    "autoModifiedByDSS": false
-                },
-                "missing_handling": "IMPUTE",
-                "max_nb_categories": 100,
-                "dummy_clip": "MAX_NB_CATEGORIES",
-                "role": "REJECT",
-                "max_cat_safety": 200,
-                "min_samples": 10,
-                "type": "CATEGORY",
-                "dummy_drop": "NONE"
-            }
+        "ordinal_ascending": false,
+        "hash_whole_categories": false,
+        "max_nb_categories": 100,
+        "max_cat_safety": 200,
+        "dummy_drop": "NONE",
+        "frequency_normalized": true,
+        "ordinal_default_value": 0,
+        "sendToInput": "main",
+        "ordinal_order": "COUNT",
+        "impact_kfold_k": 5,
+        "customProcessorWantsMatrix": false,
+        "impact_m": 10,
+        "category_handling": "DUMMIFY",
+        "name": "campain",
+        "frequency_default_mode": "EXPLICIT"
+      },
+      "ip": {
+        "nb_bins_hashing": 1048576,
+        "ordinal_default_mode": "HIGHEST",
+        "min_samples": 10,
+        "impact_method": "M_ESTIMATOR",
+        "missing_impute_with": "MODE",
+        "role": "REJECT",
+        "dummy_clip": "MAX_NB_CATEGORIES",
+        "cumulative_proportion": 0.95,
+        "customHandlingCode": "",
+        "type": "CATEGORY",
+        "impact_kfold": true,
+        "missing_handling": "IMPUTE",
+        "frequency_default_value": 0.0,
+        "impact_kfold_seed": 1337,
+        "state": {
+          "autoModifiedByDSS": false,
+          "recordedMeaning": "IPAddress",
+          "userModified": false
         },
-        "featureSelection": {
-            "kind": "NONE",
-            "filterOnlyKBestNbToKeep": 10
+        "ordinal_ascending": false,
+        "hash_whole_categories": false,
+        "max_nb_categories": 100,
+        "max_cat_safety": 200,
+        "dummy_drop": "NONE",
+        "frequency_normalized": true,
+        "ordinal_default_value": 0,
+        "sendToInput": "main",
+        "ordinal_order": "COUNT",
+        "impact_kfold_k": 5,
+        "autoReason": "REJECT_IDENTIFIER",
+        "customProcessorWantsMatrix": false,
+        "impact_m": 10,
+        "category_handling": "DUMMIFY",
+        "name": "ip",
+        "frequency_default_mode": "EXPLICIT"
+      },
+      "ip_country": {
+        "nb_bins_hashing": 1048576,
+        "ordinal_default_mode": "HIGHEST",
+        "min_samples": 10,
+        "impact_method": "M_ESTIMATOR",
+        "missing_impute_with": "MODE",
+        "role": "INPUT",
+        "dummy_clip": "MAX_NB_CATEGORIES",
+        "cumulative_proportion": 0.95,
+        "customHandlingCode": "",
+        "type": "CATEGORY",
+        "impact_kfold": true,
+        "missing_handling": "IMPUTE",
+        "frequency_default_value": 0.0,
+        "impact_kfold_seed": 1337,
+        "state": {
+          "autoModifiedByDSS": false,
+          "recordedMeaning": "CountryMeaning",
+          "userModified": false
         },
-        "feature_generation": {
-            "manual_interactions": {
-                "interactions": []
-            },
-            "pairwise_linear": {
-                "behavior": "DISABLED"
-            },
-            "polynomial_combinations": {
-                "behavior": "DISABLED"
-            }
+        "ordinal_ascending": false,
+        "hash_whole_categories": false,
+        "max_nb_categories": 100,
+        "max_cat_safety": 200,
+        "dummy_drop": "NONE",
+        "frequency_normalized": true,
+        "ordinal_default_value": 0,
+        "sendToInput": "main",
+        "ordinal_order": "COUNT",
+        "impact_kfold_k": 5,
+        "customProcessorWantsMatrix": false,
+        "impact_m": 10,
+        "category_handling": "DUMMIFY",
+        "name": "ip_country",
+        "frequency_default_mode": "EXPLICIT"
+      },
+      "customer_id": {
+        "nb_bins_hashing": 1048576,
+        "ordinal_default_mode": "HIGHEST",
+        "min_samples": 10,
+        "impact_method": "M_ESTIMATOR",
+        "missing_impute_with": "MODE",
+        "role": "REJECT",
+        "dummy_clip": "MAX_NB_CATEGORIES",
+        "cumulative_proportion": 0.95,
+        "customHandlingCode": "",
+        "type": "CATEGORY",
+        "impact_kfold": true,
+        "missing_handling": "IMPUTE",
+        "frequency_default_value": 0.0,
+        "impact_kfold_seed": 1337,
+        "state": {
+          "autoModifiedByDSS": false,
+          "recordedMeaning": "Text",
+          "userModified": true
+        },
+        "ordinal_ascending": false,
+        "hash_whole_categories": false,
+        "max_nb_categories": 100,
+        "max_cat_safety": 200,
+        "dummy_drop": "NONE",
+        "frequency_normalized": true,
+        "ordinal_default_value": 0,
+        "sendToInput": "main",
+        "ordinal_order": "COUNT",
+        "impact_kfold_k": 5,
+        "customProcessorWantsMatrix": false,
+        "impact_m": 10,
+        "category_handling": "DUMMIFY",
+        "name": "customer_id",
+        "frequency_default_mode": "EXPLICIT"
+      }
+    },
+    "skipPreprocessing": false,
+    "feature_generation": {
+      "polynomial_combinations": {
+        "behavior": "DISABLED"
+      },
+      "windows_rescale_numericals": false,
+      "manual_interactions": {
+        "interactions": []
+      },
+      "numericals_clustering": {
+        "all_features": false,
+        "input_features": [],
+        "k": 0,
+        "behavior": "DISABLED"
+      },
+      "categoricals_count_transformer": {
+        "all_features": false,
+        "input_features": [],
+        "behavior": "DISABLED"
+      },
+      "shifts": {},
+      "windows_max_categories": 10,
+      "pairwise_linear": {
+        "behavior": "ENABLED_MANUAL"
+      },
+      "windows": []
+    },
+    "preprocessingFitSampleRatio": 1.0,
+    "preprocessingFitSampleSeed": 1337,
+    "feature_selection_params": {
+      "pca_params": {
+        "n_features": 25,
+        "variance_proportion": 0.9
+      },
+      "custom_params": {
+        "code": "# type your code here"
+      },
+      "method": "NONE",
+      "correlation_params": {
+        "min_abs_correlation": 0.0,
+        "max_abs_correlation": 1.0,
+        "n_features": 25
+      },
+      "lasso_params": {
+        "alpha": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "cross_validate": true
+      },
+      "random_forest_params": {
+        "depth": 10,
+        "n_trees": 30,
+        "n_features": 25
+      },
+      "ica_params": {
+        "n_components": 25,
+        "fun": "logcosh"
+      }
+    },
+    "useRawCategoricalData": false
+  },
+  "backendType": "PY_MEMORY",
+  "expectedPreparationOutputSchema": {
+    "columns": [
+      {
+        "name": "customer_id",
+        "type": "string"
+      },
+      {
+        "name": "ip",
+        "type": "string"
+      },
+      {
+        "name": "ip_country",
+        "type": "string"
+      },
+      {
+        "name": "pages_visited",
+        "type": "double"
+      },
+      {
+        "name": "campain",
+        "type": "boolean"
+      },
+      {
+        "name": "revenue",
+        "type": "bigint"
+      }
+    ],
+    "userModified": false
+  },
+  "needsInputDataFolder": false,
+  "script": {
+    "contextProjectKey": "DATAIKU_TSHIRTS_FOR_ROSEANNA_HOPPER_DEV2_ML_UPDATES",
+    "columnsSelection": {
+      "mode": "ALL"
+    },
+    "explorationSampling": {
+      "_refreshTrigger": 2,
+      "selection": {
+        "latestPartitionsN": 1,
+        "maxRecords": 30000,
+        "maxRecordsForDisplay": -1,
+        "ordering": {
+          "rules": [],
+          "enabled": false
+        },
+        "withinFirstN": -1,
+        "maxStoredBytes": -1,
+        "ascending": true,
+        "timeout": -1,
+        "filter": {
+          "distinct": false,
+          "enabled": false
+        },
+        "partitionSelectionMethod": "ALL",
+        "targetRatio": 0.02,
+        "maxReadUncompressedBytes": -1,
+        "samplingMethod": "HEAD_SEQUENTIAL"
+      },
+      "autoRefreshSample": false
+    },
+    "explorationFilters": [],
+    "columnOrder": [],
+    "columnUseScientificNotationByName": {},
+    "exploreUIParams": {
+      "autoRefresh": true
+    },
+    "steps": [
+      {
+        "preview": false,
+        "metaType": "PROCESSOR",
+        "disabled": false,
+        "type": "GeoIPResolver",
+        "params": {
+          "inCol": "ip",
+          "extract_country": true,
+          "extract_countrycode3": false,
+          "extract_city": false,
+          "extract_latlng": false,
+          "extract_countrycode": false,
+          "extract_postalcode": false,
+          "extract_timezone": false,
+          "outColPrefix": "ip_",
+          "extract_continentcode": false,
+          "extract_region": false,
+          "extract_geopoint": false
+        },
+        "alwaysShowComment": false
+      }
+    ],
+    "maxProcessedMemTableBytes": -1,
+    "previewMode": "ALL_ROWS",
+    "vizSampling": {
+      "_refreshTrigger": 0,
+      "selection": {
+        "useMemTable": false,
+        "filter": {
+          "distinct": false,
+          "enabled": false
+        },
+        "latestPartitionsN": 1,
+        "maxRecords": -1,
+        "ordering": {
+          "rules": [],
+          "enabled": false
+        },
+        "withinFirstN": -1,
+        "partitionSelectionMethod": "ALL",
+        "targetRatio": 0.02,
+        "maxReadUncompressedBytes": -1,
+        "samplingMethod": "FULL",
+        "ascending": true
+      },
+      "autoRefreshSample": false
+    },
+    "analysisColumnData": {},
+    "flagNumericValues": true,
+    "columnWidthsByName": {},
+    "sorting": [],
+    "globalSearchQuery": "",
+    "coloring": {
+      "scheme": "MEANING_AND_STATUS",
+      "individualColumns": [],
+      "coloringGroups": [],
+      "valueColoringMode": "HASH",
+      "individualColumnsRules": []
+    }
+  },
+  "core": {
+    "savedModelType": "DSS_MANAGED",
+    "taskType": "PREDICTION",
+    "diagnosticsSettings": {
+      "settings": [
+        {
+          "type": "ML_DIAGNOSTICS_DATASET_SANITY_CHECKS",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_MODELING_PARAMETERS",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_RUNTIME",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_REPRODUCIBILITY",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_TRAINING_OVERFIT",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_LEAKAGE_DETECTION",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_MODEL_CHECK",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_ML_ASSERTIONS",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_ABNORMAL_PREDICTIONS_DETECTION",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_SCORING_DATASET_SANITY_CHECKS",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_EVALUATION_DATASET_SANITY_CHECKS",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_TIMESERIES_RESAMPLING_CHECKS",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_CAUSAL_TREATMENT_CHECKS",
+          "enabled": true
+        },
+        {
+          "type": "ML_DIAGNOSTICS_CAUSAL_PROPENSITY_CHECKS",
+          "enabled": true
+        },
+        {
+          "type": "LLM_EVALUATION_COMPUTATION_ERROR",
+          "enabled": true
         }
+      ],
+      "enabled": true
     },
-    "modeling": {
-        "rf_max_features": 0,
-        "gbt_max_feature_prop": 0.0,
-        "rf_regressor_grid": {
-            "n_jobs": 1,
-            "max_tree_depth": {
-                "gridMode": "EXPLICIT",
-                "randomMode": "RANGE",
-                "range": {
-                    "scaling": "LINEAR",
-                    "max": 10,
-                    "nbValues": 3,
-                    "min": 5
-                },
-                "values": [
-                    23
-                ],
-                "limit": {
-                    "max": null,
-                    "min": 1
-                }
-            },
-            "selection_mode": "prop",
-            "enabled": true,
-            "min_samples_leaf": {
-                "gridMode": "EXPLICIT",
-                "randomMode": "RANGE",
-                "range": {
-                    "scaling": "LINEAR",
-                    "max": 20,
-                    "nbValues": 3,
-                    "min": 3
-                },
-                "values": [
-                    17
-                ],
-                "limit": {
-                    "max": null,
-                    "min": 1
-                }
-            },
-            "n_estimators": {
-                "gridMode": "EXPLICIT",
-                "randomMode": "RANGE",
-                "range": {
-                    "scaling": "LINEAR",
-                    "max": 200,
-                    "nbValues": 3,
-                    "min": 80
-                },
-                "values": [
-                    100
-                ],
-                "limit": {
-                    "max": null,
-                    "min": 1
-                }
-            },
-            "max_feature_prop": {
-                "gridMode": "EXPLICIT",
-                "randomMode": "RANGE",
-                "range": {
-                    "scaling": "LINEAR",
-                    "max": 0.7,
-                    "nbValues": 3,
-                    "min": 0.1
-                },
-                "values": [
-                    1.0
-                ],
-                "limit": {
-                    "max": 1,
-                    "min": 1e-23
-                }
-            },
-            "max_features": {
-                "gridMode": "EXPLICIT",
-                "randomMode": "RANGE",
-                "range": {
-                    "scaling": "LINEAR",
-                    "max": 20,
-                    "nbValues": 3,
-                    "min": 1
-                },
-                "values": [
-                    0
-                ],
-                "limit": {
-                    "max": null,
-                    "min": 1
-                }
-            }
+    "executionParams": {
+      "envSelection": {
+        "envMode": "USE_BUILTIN_MODE"
+      },
+      "gpuConfig": {
+        "disabledCapabilities": [],
+        "params": {
+          "perGPUMemoryFraction": 0.5,
+          "gpuAllowGrowth": false,
+          "useGpu": false,
+          "gpuList": [
+            0
+          ]
+        }
+      },
+      "containerSelection": {
+        "containerMode": "INHERIT"
+      },
+      "sparkParams": {
+        "pipelineAllowMerge": true,
+        "sparkPreparedDFStorageLevel": "MEMORY_AND_DISK",
+        "pipelineAllowStart": true,
+        "sparkExecutionEngine": "SPARK_SUBMIT",
+        "sparkConf": {
+          "inheritConf": "default",
+          "conf": []
         },
-        "mllib_gbt_min_instance_per_node": 1,
-        "xgboost_base_score": 0.0,
-        "gbt_n_estimators": 0,
-        "mtries": -1,
-        "gbt_learning_rate": 0.0,
-        "rf_njobs": 0,
-        "xgboost_max_depth": 0,
-        "mllib_rf_max_depth": 5,
-        "gbt_max_features": 0,
-        "min_rows": 10,
-        "gbt_max_depth": 0,
-        "knn_p": 0,
-        "vertica_reg_epsilon": 0.0,
-        "nbins": 20,
-        "mllib_dt_max_bins": 32,
-        "xgboost_silent": false,
-        "mllib_dt_min_info_gain": 0.0,
-        "l2": 0.0,
-        "mllib_logit_enet_param": 0.0,
-        "l1": 0.0,
-        "knn_leaf_size": 0,
-        "autoOptimizeThreshold": true,
-        "mllib_rf_min_instance_per_node": 1,
-        "xgboost_scale_pos_weight": 0.0,
-        "rate": 0.0,
-        "mllib_gbt_checkpoint_interval": 10,
-        "mllib_rf_max_bins": 32,
-        "mllib_gbt_max_depth": 5,
-        "mllib_dt_max_memory_mb": 256,
-        "xgboost_seed": 0,
-        "xgboost_gamma": 0.0,
-        "xgboost_min_child_weight": 0.0,
-        "mllib_rf_cache_node_ids": false,
-        "mllib_naive_bayes_lambda": 1.0,
-        "C": 0.0,
-        "mllib_linreg_enet_param": 0.0,
-        "mllib_gbt_seed": 0,
-        "mllib_dt_cache_node_ids": false,
-        "mllib_logit_reg_param": 0.1,
-        "mllib_dt_checkpoint_interval": 10,
-        "xgboost_subsample": 0.0,
-        "mllib_gbt_min_info_gain": 0.0,
-        "n_jobs": 0,
-        "l1_ratio": 0.0,
-        "tweedie_variance_power": 0.0,
-        "rf_max_feature_prop": 0.0,
-        "mllib_gbt_max_memory_mb": 256,
-        "max_ensemble_nodes_serialized": 6000,
-        "mllib_rf_impurity": "gini",
-        "lambda": 1e-05,
-        "learn_rate": 0.1,
-        "family": "gaussian",
-        "dtc_max_depth": 0,
-        "mllib_rf_min_info_gain": 0.0,
-        "mllib_rf_seed": 0,
-        "gbt_min_samples_leaf": 0,
-        "input_dropout_ratio": 0.0,
-        "mllib_gbt_num_trees": 50,
-        "alpha": 0.0,
-        "computeLearningCurves": false,
-        "mllib_dt_max_depth": 5,
-        "rf_max_tree_depth": 0,
-        "mllib_rf_num_trees": 20,
-        "rf_estimators": 0,
-        "tol": 0.0,
-        "mllib_linreg_reg_param": 0.1,
-        "coef0": 0.0,
-        "max_depth": 5,
-        "mllib_linreg_max_iter": 10,
-        "ntrees": 50,
-        "adaptive_rate": 1,
-        "epsilon": 1e-06,
-        "xgboost_colsample_bytree": 0.0,
-        "xgboost_max_delta_step": 0.0,
-        "mllib_gbt_max_bins": 32,
-        "mllib_logit_max_iter": 10,
-        "mllib_rf_subset_strategy": "auto",
-        "mllib_dt_min_instance_per_node": 1,
-        "xgboost_colsample_bylevel": 0.0,
-        "beta_epsilon": 0.0001,
-        "forcedClassifierThreshold": 0.0,
-        "xgboost_alpha": 0.0,
-        "mllib_gbt_impurity": "gini",
-        "xgboost_lambda": 0.0,
-        "n_folds": 0,
-        "rate_annealing": 0.0,
-        "xgboost_impute_missing": false,
-        "mllib_gbt_subsampling_rate": 1.0,
-        "mllib_rf_max_memory_mb": 256,
-        "xgboost_learning_rate": 0.0,
-        "xgboost_early_stopping_rounds": 0,
-        "xgboost_n_estimators": 0,
-        "xgboost_missing": 0.0,
-        "standardize": 1,
-        "xgboost_enable_early_stopping": false,
-        "knn_k": 0,
-        "max_iter": 0,
-        "xgboost_nthread": 0,
-        "mllib_rf_subsampling_rate": 1.0,
-        "metrics": {
-            "evaluationMetric": "R2",
-            "liftPoint": 0.4,
-            "costMatrixWeights": {
-                "fnGain": 0.0,
-                "tpGain": 1.0,
-                "tnGain": 0.0,
-                "fpGain": -0.3
-            }
-        },
-        "rho": 0.95,
-        "rf_min_samples_leaf": 0,
-        "dtc_min_samples_leaf": 0,
-        "knn_distance_weighting": false,
-        "algorithm": "RANDOM_FOREST_REGRESSION",
-        "mllib_gbt_step_size": 0.1,
-        "grid_search_params": {
-            "splitRatio": 0.8,
-            "shuffleIterations": 1,
-            "stratified": true,
-            "cvSeed": 1337,
-            "nJobs": -1,
-            "nFolds": 3,
-            "mode": "KFOLD",
-            "foldOffset": true
-        },
-        "vertica_reg_iterations": 0,
-        "sample_rate": 0.6666,
-        "gamma": 0.0,
-        "mllib_rf_checkpoint_interval": 10,
-        "mllib_gbt_cache_node_ids": false
+        "sparkRepartitionNonHDFS": 1,
+        "sparkUseGlobalMetastore": false
+      },
+      "sparkCheckpoint": "NONE"
     },
-    "expectedPreparationOutputSchema": {
-        "userModified": false,
-        "columns": [
-            {
-                "timestampNoTzAsDate": false,
-                "type": "string",
-                "name": "customer_id",
-                "maxLength": -1
-            },
-            {
-                "timestampNoTzAsDate": false,
-                "type": "string",
-                "name": "ip",
-                "maxLength": -1
-            },
-            {
-                "timestampNoTzAsDate": false,
-                "type": "string",
-                "name": "ip_country",
-                "maxLength": -1
-            },
-            {
-                "timestampNoTzAsDate": false,
-                "type": "double",
-                "name": "pages_visited",
-                "maxLength": -1
-            },
-            {
-                "timestampNoTzAsDate": false,
-                "type": "boolean",
-                "name": "campain",
-                "maxLength": -1
-            },
-            {
-                "timestampNoTzAsDate": false,
-                "type": "bigint",
-                "name": "revenue",
-                "maxLength": -1
-            }
-        ]
+    "backendType": "PY_MEMORY",
+    "weight": {},
+    "target_variable": "revenue",
+    "time": {
+      "ascending": true,
+      "enabled": false
     },
-    "operationMode": "TRAIN_SPLITTED_ONLY"
+    "partitionedModel": {
+      "ssdSelection": {
+        "useMemTable": false,
+        "filter": {
+          "distinct": false,
+          "enabled": false
+        },
+        "latestPartitionsN": 1,
+        "maxRecords": -1,
+        "ordering": {
+          "rules": [],
+          "enabled": false
+        },
+        "withinFirstN": -1,
+        "partitionSelectionMethod": "ALL",
+        "targetRatio": 0.02,
+        "maxReadUncompressedBytes": -1,
+        "samplingMethod": "FULL",
+        "ascending": true
+      },
+      "enabled": false
+    },
+    "uncertainty": {
+      "predictionIntervalsEnabled": false,
+      "predictionIntervalsCoverage": 0.95,
+      "algorithm": "LIGHTGBM_REGRESSION"
+    },
+    "calibration": {
+      "calibrateOnTestSet": true,
+      "calibrationMethod": "NO_CALIBRATION",
+      "calibrationDataRatio": 0.2
+    },
+    "prediction_type": "REGRESSION"
+  },
+  "operationMode": "TRAIN_SPLITTED_ONLY",
+  "partSource": "ACTIVE_VERSION",
+  "modelVersionNamePrefix": "Ridge (L2) regression (Adding Pairwise linear interactions)",
+  "assertionsParams": {
+    "assertions": []
+  },
+  "splitParams": {
+    "instanceIdRefresher": 3,
+    "ssdSeed": 1337,
+    "nFolds": 5,
+    "splitBeforePrepare": true,
+    "ssdSelection": {
+      "useMemTable": false,
+      "filter": {
+        "distinct": false,
+        "enabled": false
+      },
+      "latestPartitionsN": 1,
+      "maxRecords": 100000,
+      "ordering": {
+        "rules": [],
+        "enabled": false
+      },
+      "withinFirstN": -1,
+      "partitionSelectionMethod": "ALL",
+      "targetRatio": 0.02,
+      "maxReadUncompressedBytes": -1,
+      "samplingMethod": "HEAD_SEQUENTIAL",
+      "ascending": true
+    },
+    "ssdTrainingRatio": 0.8,
+    "streamAll": false,
+    "testOnLargerValues": true,
+    "ssdStratified": false,
+    "subSamplingSeed": 1337,
+    "ssdSplitMode": "RANDOM",
+    "ssdGrouped": false,
+    "ttPolicy": "SPLIT_SINGLE_DATASET",
+    "kfold": false
+  },
+  "overridesParams": {
+    "overrides": []
+  },
+  "sparkParams": {
+    "pipelineAllowMerge": true,
+    "sparkPreparedDFStorageLevel": "MEMORY_AND_DISK",
+    "pipelineAllowStart": true,
+    "sparkExecutionEngine": "SPARK_SUBMIT",
+    "sparkConf": {
+      "inheritConf": "default",
+      "conf": []
+    },
+    "sparkRepartitionNonHDFS": 1,
+    "sparkUseGlobalMetastore": false
+  }
 }
